@@ -1,6 +1,9 @@
 import axios from 'axios'
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+// In Electron, always use localhost since backend runs in the same app
+const API_URL = typeof window !== 'undefined' && (window as any).electronAPI 
+  ? 'http://localhost:8000'
+  : process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
 const apiClient = axios.create({
   baseURL: API_URL,

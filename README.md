@@ -2,6 +2,8 @@
 
 A local web dashboard for keyword and app-trend exploration. Built for personal ASO (App Store Optimization) research.
 
+Available as both a **web application** and a **desktop app** (Electron).
+
 ## Features
 
 1. **Keyword Explorer** - Analyze Google Trends data for keywords
@@ -18,12 +20,13 @@ A local web dashboard for keyword and app-trend exploration. Built for personal 
 - Shadcn UI components
 - Recharts for data visualization
 - Axios for API calls
+- Electron for desktop app
 
 ### Backend
 - Python 3.11+
 - FastAPI
 - Uvicorn
-- python-google-play-scraper
+- google-play-scraper
 - pytrends
 - pandas
 - SQLite (via SQLModel)
@@ -35,6 +38,7 @@ MyASOTools/
 ├── frontend/              # Next.js application
 │   ├── app/              # App router pages
 │   ├── components/       # React components
+│   ├── electron/         # Electron main process files
 │   └── lib/              # Utilities and API client
 ├── backend/              # FastAPI application
 │   ├── app/
@@ -47,7 +51,9 @@ MyASOTools/
 
 ## Setup Instructions
 
-### Backend Setup
+### Option 1: Web Application (Development)
+
+#### Backend Setup
 
 1. Navigate to the backend directory:
 ```bash
@@ -68,19 +74,14 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-5. Create a `.env` file (optional, defaults are provided):
-```bash
-cp .env.example .env
-```
-
-6. Run the FastAPI server:
+5. Run the FastAPI server:
 ```bash
 uvicorn app.main:app --reload
 ```
 
 The API will be available at `http://localhost:8000`
 
-### Frontend Setup
+#### Frontend Setup
 
 1. Navigate to the frontend directory:
 ```bash
@@ -97,14 +98,59 @@ npm install
 cp .env.local.example .env.local
 ```
 
-Update `NEXT_PUBLIC_API_URL` if your backend runs on a different port.
-
 4. Run the development server:
 ```bash
 npm run dev
 ```
 
 The frontend will be available at `http://localhost:3000`
+
+### Option 2: Desktop Application (Electron)
+
+#### Development Mode
+
+1. Install all dependencies (backend and frontend):
+```bash
+# Backend
+cd backend
+pip install -r requirements.txt
+
+# Frontend
+cd ../frontend
+npm install
+```
+
+2. Run the Electron app in development mode:
+```bash
+npm run electron:dev
+```
+
+This will:
+- Start the Next.js dev server
+- Start the Python backend automatically
+- Launch the Electron window
+
+#### Building Desktop App
+
+1. Build the Next.js app and create Electron executable:
+```bash
+cd frontend
+npm run electron:build
+```
+
+For platform-specific builds:
+```bash
+npm run electron:build:win    # Windows
+npm run electron:build:mac    # macOS
+npm run electron:build:linux  # Linux
+```
+
+2. The executable will be in `frontend/dist/` directory
+
+**Note**: For production builds, you'll need to bundle the Python backend. Options:
+- Use PyInstaller to create a Python executable
+- Include Python runtime in the Electron app
+- Use a tool like `electron-builder` with custom build scripts
 
 ## API Endpoints
 
@@ -154,10 +200,15 @@ Formula: `opportunity_score = trend_score × (1 - competition_score)`
 
 ## Usage
 
+### Web Application
 1. Start the backend server (port 8000)
 2. Start the frontend server (port 3000)
 3. Open `http://localhost:3000` in your browser
-4. Use the dashboard to explore keywords and discover app opportunities
+
+### Desktop Application
+1. Run `npm run electron:dev` for development
+2. Or build and run the executable from `dist/` folder
+3. The app will automatically start the backend when launched
 
 ## Notes
 
@@ -165,8 +216,8 @@ Formula: `opportunity_score = trend_score × (1 - competition_score)`
 - Google Trends API has rate limits - be mindful of request frequency
 - Play Store scraping may be rate-limited - the tool includes basic error handling
 - Rising apps are cached for 6 hours to reduce API calls
+- For desktop app production builds, ensure Python is available in the system PATH
 
 ## License
 
 Personal use only.
-

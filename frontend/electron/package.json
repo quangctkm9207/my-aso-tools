@@ -1,0 +1,7 @@
+{
+  "name": "aso-tools-electron",
+  "version": "0.1.0",
+  "description": "ASO Research Tool - Desktop Application",
+  "main": "main.js"
+}
+

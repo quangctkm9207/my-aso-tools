@@ -19,6 +19,10 @@ out/
 build/
 dist/
 *.log
+
+# Electron
+frontend/dist/
+frontend/out/
 .npm
 .eslintcache
 
